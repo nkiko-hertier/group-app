@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model StudyGroup {
+  id            String      @id @default(cuid())
+  name          String
+  description   String?
+  password      String      // hashed password
+  studentCode   String      @unique
+  maxMembers    Int         @default(6)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  members       GroupMember[]
+  messages      Message[]
+}
+
+model GroupMember {
+  id            String      @id @default(cuid())
+  name          String
+  studentId     String      @unique
+  groupId       String
+  joinedAt      DateTime    @default(now())
+
+  group         StudyGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, studentId])
+  @@index([groupId])
+}
+
+model Message {
+  id            String      @id @default(cuid())
+  content       String
+  authorName    String
+  groupId       String
+  createdAt     DateTime    @default(now())
+
+  group         StudyGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId])
+  @@index([createdAt])
+}
