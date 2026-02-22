@@ -1,0 +1,58 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "nodeVersion": "18.x",
+  "env": [
+    {
+      "key": "DATABASE_URL",
+      "description": "Database connection string (SQLite file path, PostgreSQL URL, MySQL URL, etc.)",
+      "type": "string",
+      "required": true,
+      "example": "file:./dev.db"
+    },
+    {
+      "key": "NEXT_PUBLIC_PUSHER_APP_KEY",
+      "description": "Pusher app key from pusher.com dashboard",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "PUSHER_APP_ID",
+      "description": "Pusher app ID from pusher.com dashboard",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "PUSHER_APP_SECRET",
+      "description": "Pusher app secret from pusher.com dashboard (keep secret)",
+      "type": "string",
+      "required": true
+    },
+    {
+      "key": "PUSHER_APP_CLUSTER",
+      "description": "Pusher cluster from pusher.com dashboard",
+      "type": "string",
+      "required": true,
+      "example": "us3"
+    }
+  ],
+  "functions": {
+    "api/**/*.ts": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}
