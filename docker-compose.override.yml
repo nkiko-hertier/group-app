@@ -1,0 +1,18 @@
+version: '3.9'
+
+# This file is automatically loaded for development
+# Override values here for local development
+
+services:
+  app:
+    # Mount source code for live reloading
+    volumes:
+      - .:/app
+      - /app/node_modules
+    # Use development image with hot reload
+    environment:
+      - NODE_ENV=development
+    # Expose debug port if needed
+    ports:
+      - "9229:9229"  # Node debugger port
+    command: npm run dev
